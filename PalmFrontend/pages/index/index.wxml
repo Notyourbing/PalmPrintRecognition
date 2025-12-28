@@ -1,0 +1,63 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <view class="header">
+    <text class="title">掌纹安全系统</text>
+    <view class="mode-tag {{currentMode === 'register' ? 'tag-reg' : 'tag-ver'}}">
+      {{currentMode === 'register' ? '注册模式' : '验证模式'}}
+    </view>
+  </view>
+
+  <!-- 注册进度条 -->
+  <view wx:if="{{currentMode === 'register'}}" class="progress-box">
+    <view class="progress-text">录入进度: {{registeredCount}} / {{maxRegister}}</view>
+    <progress percent="{{(registeredCount / maxRegister) * 100}}" stroke-width="6" activeColor="#1890ff" borderRadius="5" />
+  </view>
+
+  <!-- 相机区域 -->
+  <view class="camera-box">
+    <camera id="camera" device-position="back" flash="off" resolution="high" class="camera">
+      <!-- 视觉引导层：使用 cover-view 覆盖原生组件 -->
+      <cover-view class="guide-overlay">
+        <!-- 引导框：用户手掌应放入此框 -->
+        <cover-view class="guide-frame {{isScanning ? 'scanning' : ''}}">
+          <cover-view class="corner top-left"></cover-view>
+          <cover-view class="corner top-right"></cover-view>
+          <cover-view class="corner bottom-left"></cover-view>
+          <cover-view class="corner bottom-right"></cover-view>
+        </cover-view>
+        <cover-view class="guide-tip">请将手掌张开并对准框内</cover-view>
+      </cover-view>
+    </camera>
+  </view>
+
+  <!-- 操作区域 -->
+  <view class="action-area">
+    <view class="status-msg {{statusType}}">{{statusMsg}}</view>
+
+    <view class="vertical-stack">
+      
+      <button 
+        class="btn-primary full-width" 
+        hover-class="btn-hover" 
+        bindtap="takePhoto" 
+        disabled="{{isScanning}}"
+      >
+        {{isScanning ? '处理中...' : (currentMode === 'register' ? '📸 点击录入' : '🔍 点击验证')}}
+      </button>
+
+      <button 
+        class="btn-secondary full-width" 
+        bindtap="switchMode"
+      >
+        {{currentMode === 'register' ? '切换到验证模式' : '切换到注册模式'}}
+      </button>
+
+      <view class="link-btn" bindtap="goToUserList">
+      👥 查看所有用户 >
+      </view>
+      
+    </view>
+  </view>
+
+
+</view>

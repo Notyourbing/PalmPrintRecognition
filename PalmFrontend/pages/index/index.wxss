@@ -1,0 +1,188 @@
+/* pages/index/index.wxss */
+page {
+  background-color: #f6f7f9;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 30rpx;
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.title {
+  font-size: 38rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.mode-tag {
+  padding: 8rpx 20rpx;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.tag-reg { background: #e6f7ff; color: #1890ff; border: 1px solid #91d5ff; }
+.tag-ver { background: #f6ffed; color: #52c41a; border: 1px solid #b7eb8f; }
+
+.progress-box {
+  margin-bottom: 20rpx;
+}
+.progress-text {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+}
+
+/* 相机容器 */
+.camera-box {
+  width: 100%;
+  height: 0;
+  padding-bottom: 100%; /* 1:1 正方形 */
+  position: relative;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 20rpx rgba(0,0,0,0.1);
+  background: #000;
+}
+
+.camera {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+}
+
+/* 引导层 */
+.guide-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+/* 绿色引导框 */
+.guide-frame {
+  width: 70%;
+  height: 70%;
+  border: 4rpx dashed rgba(255, 255, 255, 0.6);
+  border-radius: 20rpx;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.guide-frame.scanning {
+  border-color: #1890ff;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(24, 144, 255, 0.4); }
+  70% { box-shadow: 0 0 0 20rpx rgba(24, 144, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(24, 144, 255, 0); }
+}
+
+/* 四角装饰 */
+.corner {
+  position: absolute;
+  width: 30rpx; height: 30rpx;
+  border-color: #52c41a;
+  border-style: solid;
+}
+.top-left { top: -2rpx; left: -2rpx; border-width: 6rpx 0 0 6rpx; border-radius: 10rpx 0 0 0; }
+.top-right { top: -2rpx; right: -2rpx; border-width: 6rpx 6rpx 0 0; border-radius: 0 10rpx 0 0; }
+.bottom-left { bottom: -2rpx; left: -2rpx; border-width: 0 0 6rpx 6rpx; border-radius: 0 0 0 10rpx; }
+.bottom-right { bottom: -2rpx; right: -2rpx; border-width: 0 6rpx 6rpx 0; border-radius: 0 0 10rpx 0; }
+
+.guide-tip {
+  margin-top: 20rpx;
+  color: #fff;
+  font-size: 26rpx;
+  background: rgba(0,0,0,0.5);
+  padding: 8rpx 20rpx;
+  border-radius: 30rpx;
+}
+
+/* 操作区容器 */
+.action-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* 沉底显示 */
+  padding-bottom: 50rpx;     /* 底部留出安全距离 */
+}
+
+/* 状态文字微调 */
+.status-msg {
+  text-align: center;
+  margin-bottom: 40rpx;      /* 离按钮远一点 */
+  font-size: 32rpx;
+  font-weight: 500;
+  min-height: 44rpx;
+}
+.msg-normal { color: #333; } /* 加深颜色，防止看不清 */
+.msg-success { color: #52c41a; }
+.msg-error { color: #ff4d4f; }
+.msg-warn { color: #faad14; }
+
+/* 垂直栈容器 */
+.vertical-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx; /* 按钮之间的间距 */
+  width: 100%;
+}
+
+/* 主按钮 (蓝色) */
+.btn-primary.full-width {
+  width: 100% !important; /* 强制撑满 */
+  height: 100rpx;         /* 加高一点，更好点 */
+  background: #1890ff;
+  color: #fff;
+  border-radius: 50rpx;
+  font-size: 34rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 20rpx rgba(24, 144, 255, 0.3); /* 加点阴影更立体 */
+}
+
+/* 按钮点击态 */
+.btn-hover {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+/* 次要按钮 (白色描边) */
+.btn-secondary.full-width {
+  width: 100% !important;
+  height: 90rpx;
+  background: #fff;
+  color: #666;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 50rpx;
+  font-size: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 链接按钮 */
+.link-btn {
+  margin-top: 10rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  color: black; /* 蓝色链接色 */
+  text-align: center;
+  opacity: 0.8;
+}

@@ -1,0 +1,51 @@
+<view class="container">
+  <view class="user-card">
+    <view class="avatar-placeholder">{{userId[0] || '👤'}}</view>
+    <view class="user-info">
+      <view class="username">{{userId}}</view>
+      <view class="status-badge">
+        <text class="dot"></text> 安全保护中
+      </view>
+    </view>
+  </view>
+
+  <view class="stats-bar">
+    <view class="stat-item">
+      <text class="num">{{sampleList.length}}</text>
+      <text class="label">已录入样本</text>
+    </view>
+    <view class="stat-item">
+      <text class="num">100%</text>
+      <text class="label">模板健康度</text>
+    </view>
+  </view>
+
+  <view class="section-title">已注册掌纹</view>
+  
+  <view class="sample-list">
+    <block wx:if="{{sampleList.length > 0}}">
+      <view class="sample-card" wx:for="{{sampleList}}" wx:key="id">
+        <view class="card-left">
+          <view class="palm-icon-emoji">✋</view>
+          <view class="sample-detail">
+            <text class="sample-name">{{item.name}}</text>
+            <text class="sample-status">✅ {{item.status}}</text>
+          </view>
+        </view>
+        
+        <button class="btn-delete" size="mini" catchtap="deleteSample" data-index="{{index}}">🗑️ 删除</button>
+      </view>
+    </block>
+    
+    <view wx:else class="empty-state">
+      <view class="empty-emoji">📭</view>
+      <text>暂无掌纹数据</text>
+    </view>
+  </view>
+
+  <view class="footer-btns">
+    <button class="btn-add" bindtap="goBackRegister"> 返回主页面 </button>
+    <button class="btn-switch" bindtap="switchUser">🔄 切换其他用户</button>
+    <button class="btn-nuke" bindtap="deleteUser">⚠️ 注销当前用户</button>
+  </view>
+</view>

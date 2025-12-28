@@ -1,0 +1,209 @@
+/* 页面背景 */
+page {
+  background-color: #f6f7f9;
+  padding-bottom: 60rpx;
+}
+
+.container {
+  padding: 30rpx;
+}
+
+/* 用户卡片 */
+.user-card {
+  background: white;
+  padding: 40rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05);
+  margin-bottom: 30rpx;
+}
+
+.avatar-placeholder {
+  width: 100rpx;
+  height: 100rpx;
+  background: linear-gradient(135deg, #3a7bd5, #00d2ff);
+  border-radius: 50%;
+  color: white;
+  font-size: 48rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 30rpx;
+}
+
+.username {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #e6f7ff;
+  color: #1890ff;
+  font-size: 24rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 30rpx;
+}
+
+.dot {
+  width: 12rpx;
+  height: 12rpx;
+  background: #1890ff;
+  border-radius: 50%;
+  margin-right: 10rpx;
+}
+
+/* 统计栏 */
+.stats-bar {
+  display: flex;
+  justify-content: space-around;
+  background: white;
+  padding: 30rpx;
+  border-radius: 20rpx;
+  margin-bottom: 40rpx;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-item .num {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.stat-item .label {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 6rpx;
+}
+
+/* 列表区 */
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+  padding-left: 10rpx;
+}
+
+.sample-card {
+  background: white;
+  padding: 30rpx;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-left {
+  display: flex;
+  align-items: center;
+}
+
+/* 🔴 Emoji 图标样式 */
+.palm-icon-emoji {
+  width: 80rpx;
+  height: 80rpx;
+  margin-right: 20rpx;
+  background: #f0f0f0;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx; /* 控制 Emoji 大小 */
+}
+
+.sample-detail {
+  display: flex;
+  flex-direction: column;
+}
+
+.sample-name {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.sample-status {
+  font-size: 22rpx;
+  color: #07c160;
+  margin-top: 6rpx;
+}
+
+.btn-delete {
+  margin: 0 !important;
+  background: #fff1f0 !important;
+  color: #ff4d4f !important;
+  border: 1px solid #ff4d4f !important;
+  font-size: 22rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 15rpx !important;
+}
+
+/* 空状态 Emoji */
+.empty-state {
+  text-align: center;
+  padding: 60rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.empty-emoji {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+/* 底部按钮组 */
+.footer-btns {
+  margin-top: 60rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+.btn-add {
+  margin-top: 0 !important;
+  background: #1890ff;
+  color: white;
+  border-radius: 50rpx;
+  width: 100% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-nuke {
+  background: white !important;
+  color: #ff4d4f !important;
+  border: 2rpx solid #ff4d4f !important;
+  border-radius: 50rpx;
+  width: 100% !important;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-switch {
+  background: white !important;
+  color: #1890ff !important;
+  border: 2rpx solid #1890ff !important;
+  border-radius: 50rpx;
+  width: 100% !important;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="header-bar">
+    <view class="title">已注册用户</view>
+    <view class="count-badge">{{userList.length}} 人</view>
+  </view>
+
+  <view class="search-box" bindtap="refreshList">
+    <view class="search-icon">🔍</view>
+    <text class="search-hint">点击刷新列表</text>
+  </view>
+
+  <scroll-view scroll-y class="user-list" wx:if="{{userList.length > 0}}">
+    <view 
+      class="user-item" 
+      wx:for="{{userList}}" 
+      wx:key="*this"
+      bindtap="selectUser"
+      data-userid="{{item}}"
+    >
+      <view class="avatar">{{item[0]}}</view>
+      <view class="info">
+        <view class="name">{{item}}</view>
+        <view class="tag">已激活</view>
+      </view>
+      <view class="arrow">></view>
+    </view>
+  </scroll-view>
+
+  <view wx:else class="empty-state">
+    <view class="empty-emoji">📭</view>
+    <text>暂无用户，快去注册一个吧</text>
+  </view>
+
+  <view class="fab-btn" bindtap="goToRegister">
+    <text class="plus">+</text>
+  </view>
+</view>
